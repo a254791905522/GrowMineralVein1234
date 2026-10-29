@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3e6cf">
+    <title>Grow Mineral Vein — Survey the Slab</title>
+    <meta name="description" content="Grow Mineral Vein is a free logic puzzle for iPhone and iPad. Preview each vein in ink blue, confirm it in black, and fill every chamber across twenty hand-built sites.">
+    <style>
+        :root {
+            --paper: #f3e6cf;
+            --paper-2: #efe0c4;
+            --card: #f7efe0;
+            --ink: #1c1712;
+            --ink-soft: #5c5146;
+            --rule: #c9b48e;
+            --blue: #1a4e86;
+            --blue-wash: rgba(26, 78, 134, 0.12);
+            --flag: #c23a32;
+            --stamp: #8e2e2a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+            color: var(--ink);
+            background: var(--paper);
+            min-height: 100vh;
+            background-image:
+                linear-gradient(90deg, rgba(194, 58, 50, 0.16) 0 14px, transparent 14px),
+                radial-gradient(ellipse 70% 40% at 100% 0%, rgba(255, 252, 245, 0.7), transparent 55%),
+                repeating-linear-gradient(0deg, transparent 0 31px, rgba(140, 112, 70, 0.07) 32px);
+        }
+
+        a { color: inherit; }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        .sheet {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 28px 22px 80px;
+        }
+
+        .opening > *,
+        .split > *,
+        .facts > *,
+        .regions > * { min-width: 0; }
+
+        .mast {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--ink);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .crest { width: 52px; height: 52px; flex: none; }
+
+        .brand strong {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 2px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+
+        .mast nav {
+            display: flex;
+            gap: 20px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .mast nav a { text-decoration: none; color: var(--ink-soft); }
+        .mast nav a:hover { color: var(--blue); }
+
+        .opening {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 36px;
+            align-items: center;
+            padding-top: 34px;
+        }
+
+        .file-no {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-weight: 700;
+            font-size: clamp(2.15rem, 5.6vw, 4.4rem);
+            line-height: 0.96;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            overflow-wrap: break-word;
+        }
+
+        h1 em {
+            font-style: italic;
+            font-weight: 600;
+            color: var(--blue);
+        }
+
+        .lede {
+            font-size: 1.12rem;
+            line-height: 1.6;
+            max-width: 38rem;
+            margin-bottom: 16px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .chips span {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border: 1px solid var(--ink);
+            background: rgba(255, 252, 245, 0.55);
+            padding: 5px 8px;
+        }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 13px 16px;
+        }
+
+        .btn-ink { background: var(--ink); color: var(--paper); }
+        .btn-ink:hover { background: var(--blue); }
+
+        .btn-line {
+            border: 1px solid var(--ink);
+            background: transparent;
+        }
+
+        .btn-line:hover { border-color: var(--blue); color: var(--blue); }
+
+        .slab {
+            background: var(--card);
+            border: 1px solid var(--ink);
+            box-shadow: 8px 8px 0 rgba(28, 23, 18, 0.08);
+            padding: 14px 14px 12px;
+        }
+
+        .hud {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .hud span {
+            min-width: 0;
+            text-align: center;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.04em;
+            border: 1px solid var(--rule);
+            background: rgba(255, 252, 245, 0.8);
+            padding: 7px 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .slab svg { display: block; width: 100%; height: auto; }
+
+        .preview {
+            stroke-dasharray: 7 6;
+            animation: crawl 2.8s linear infinite;
+        }
+
+        @keyframes crawl { to { stroke-dashoffset: -52; } }
+
+        .slab figcaption {
+            margin-top: 8px;
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+            line-height: 1.45;
+        }
+
+        .flags {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .move, .route, .rock, .plate { margin-top: 58px; }
+
+        .move h2, .route h2, .rock h2, .plate h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 8px;
+        }
+
+        .intro {
+            max-width: 40rem;
+            color: var(--ink-soft);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .timeline {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            border-top: 1px solid var(--ink);
+        }
+
+        .timeline li {
+            padding: 18px 18px 8px 0;
+            border-right: 1px solid var(--rule);
+            padding-right: 18px;
+            margin-right: 18px;
+        }
+
+        .timeline li:last-child { border-right: 0; margin-right: 0; }
+
+        .timeline b {
+            display: block;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            color: var(--blue);
+            margin-bottom: 6px;
+        }
+
+        .timeline h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline p { color: var(--ink-soft); line-height: 1.55; }
+
+        .regions {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 22px;
+        }
+
+        .spine {
+            border-left: 2px solid var(--ink);
+            padding-left: 16px;
+            display: grid;
+            align-content: space-between;
+            min-height: 100%;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+
+        .spine span::before {
+            content: "";
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            margin-right: 8px;
+            margin-left: -21px;
+            border: 2px solid var(--ink);
+            border-radius: 50%;
+            background: var(--paper);
+        }
+
+        .region-list { list-style: none; display: grid; gap: 12px; }
+
+        .region-list li {
+            background: rgba(255, 252, 245, 0.45);
+            border-bottom: 1px dashed var(--rule);
+            padding: 12px 4px 14px;
+        }
+
+        .region-list h3 { font-size: 1.35rem; margin-bottom: 4px; }
+        .region-list p { color: var(--ink-soft); line-height: 1.55; }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 22px;
+        }
+
+        .notes { list-style: none; display: grid; gap: 12px; }
+
+        .notes li {
+            display: grid;
+            grid-template-columns: 92px 1fr;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .notes b {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--blue);
+            padding-top: 4px;
+        }
+
+        .notes h3 { font-size: 1.12rem; margin-bottom: 4px; }
+        .notes p { color: var(--ink-soft); line-height: 1.5; }
+
+        .lives {
+            border: 2px solid var(--flag);
+            padding: 18px 18px 16px;
+            background: rgba(194, 58, 50, 0.05);
+        }
+
+        .lives h3 {
+            font-size: 1.4rem;
+            margin: 8px 0;
+        }
+
+        .lives p { line-height: 1.55; color: var(--ink-soft); }
+
+        .seal {
+            display: inline-block;
+            border: 2px solid var(--stamp);
+            color: var(--stamp);
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            padding: 6px 8px;
+            transform: rotate(-6deg);
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
+            border: 1px solid var(--ink);
+            padding: 22px;
+            background:
+                linear-gradient(180deg, rgba(26, 78, 134, 0.05), transparent 80px),
+                var(--card);
+        }
+
+        .facts h3 { font-size: 1.4rem; margin-bottom: 8px; }
+        .facts p, .facts li { color: var(--ink-soft); line-height: 1.55; }
+        .facts ul { margin: 12px 0 0 1.1rem; }
+        .facts li + li { margin-top: 8px; }
+        .facts strong { color: var(--ink); }
+
+        .legend {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 6px 14px;
+            align-content: start;
+            font-size: 0.98rem;
+        }
+
+        .legend dt {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--blue);
+            padding-top: 4px;
+        }
+
+        .legend dd {
+            border-bottom: 1px dotted var(--rule);
+            padding-bottom: 6px;
+        }
+
+        .signoff {
+            margin-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding-top: 18px;
+            border-top: 1px solid var(--ink);
+        }
+
+        .signoff p { max-width: 38rem; color: var(--ink-soft); line-height: 1.55; }
+
+        footer {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            color: var(--ink-soft);
+        }
+
+        footer a { color: var(--blue); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 860px) {
+            .opening, .timeline, .regions, .split, .facts { grid-template-columns: 1fr; }
+            .timeline li { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 16px; }
+            .mast { align-items: flex-start; flex-wrap: wrap; }
+            .mast nav { width: 100%; flex-wrap: wrap; }
+            .spine { display: none; }
+            .actions { flex-direction: column; align-items: stretch; }
+            .notes li { grid-template-columns: 1fr; gap: 4px; }
+            .hud { gap: 4px; }
+            .hud span { font-size: 0.58rem; letter-spacing: 0.02em; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .preview { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sheet">
+        <header class="mast">
+            <a class="brand" href="index.html">
+                <svg class="crest" viewBox="0 0 52 52" aria-hidden="true">
+                    <rect x="1" y="1" width="50" height="50" rx="6" fill="#f7efe0" stroke="#1c1712" stroke-width="1.5"/>
+                    <path d="M12 16c2-6 10-8 16-4 8 4 14 2 16 8 2 8-4 14-8 18-6 6-16 10-22 4-6-6-6-16-2-26z" fill="#e7dcc4" stroke="#1c1712" stroke-width="1.4"/>
+                    <circle cx="20" cy="28" r="4.2" fill="none" stroke="#1c1712" stroke-width="1.4"/>
+                    <circle cx="20" cy="28" r="1.4" fill="#1c1712"/>
+                    <circle cx="34" cy="26" r="4.2" fill="#1a4e86"/>
+                    <circle cx="34" cy="26" r="1.5" fill="#f3e6cf"/>
+                </svg>
+                <span>
+                    <strong>Grow Mineral Vein</strong>
+                    <small>Survey puzzle</small>
+                </span>
+            </a>
+            <nav>
+                <a href="#move">A move</a>
+                <a href="#route">Regions</a>
+                <a href="privacy.html">Privacy</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="opening">
+                <div>
+                    <p class="file-no">Field copy · Free puzzle · iPhone and iPad</p>
+                    <h1>See the vein <em>before</em> the ink sets.</h1>
+                    <p class="lede">
+                        Grow Mineral Vein is a quiet logic puzzle. Each slab hides chambers and a handful of nuclei. Tap a nucleus and a faint blue path shows exactly where that vein will grow. Confirm it, and the dashed blue becomes solid black ink. The preview is the true outcome. The puzzle is deciding which nucleus to use, and when.
+                    </p>
+                    <div class="chips">
+                        <span>20 hand-built sites</span>
+                        <span>True preview</span>
+                        <span>Three lives</span>
+                        <span>Ink on cream paper</span>
+                        <span>Age 4+</span>
+                        <span>Contains advertising</span>
+                    </div>
+                    <div class="actions">
+                        <a class="btn btn-ink" href="https://apps.apple.com/us/app/growmineralvein/id6821907593?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                        <a class="btn btn-line" href="privacy.html">Privacy record</a>
+                    </div>
+                </div>
+                <figure class="slab">
+                    <div class="hud" aria-hidden="true">
+                        <span>Site 01</span>
+                        <span>Activations 0</span>
+                        <span>Par 2</span>
+                    </div>
+                    <svg viewBox="0 0 360 280" role="img" aria-label="A cream slab with two nuclei. The right nucleus is selected, and a dashed blue path shows the vein that will grow if you activate it.">
+                        <rect x="8" y="8" width="344" height="264" fill="none" stroke="#1c1712" stroke-width="1.2"/>
+                        <path d="M78 70c18-28 70-36 110-18 48 20 92 8 108 36 14 28-8 62-22 92-18 38-62 70-108 52-40-16-78-8-96-36-16-26-8-90 8-126z" fill="#e9dcc4" stroke="#1c1712" stroke-width="2"/>
+                        <g fill="#1c1712" opacity="0.35">
+                            <circle cx="150" cy="110" r="1.1"/><circle cx="168" cy="124" r="1"/><circle cx="190" cy="108" r="1.2"/>
+                            <circle cx="210" cy="140" r="1"/><circle cx="176" cy="156" r="1.1"/><circle cx="230" cy="168" r="1"/>
+                            <circle cx="140" cy="150" r="0.9"/><circle cx="200" cy="180" r="1.1"/><circle cx="160" cy="188" r="0.8"/>
+                            <circle cx="248" cy="130" r="0.9"/><circle cx="132" cy="128" r="0.8"/><circle cx="220" cy="112" r="0.9"/>
+                        </g>
+                        <path class="preview" d="M248 148 C220 148, 210 120, 188 112" fill="none" stroke="#1a4e86" stroke-width="2.4"/>
+                        <circle cx="118" cy="156" r="11" fill="none" stroke="#1c1712" stroke-width="2"/>
+                        <circle cx="118" cy="156" r="3" fill="#1c1712"/>
+                        <circle cx="248" cy="148" r="11" fill="#1a4e86"/>
+                        <circle cx="248" cy="148" r="3.5" fill="#f7efe0"/>
+                    </svg>
+                    <figcaption>A sample opening slab in the game’s ink. Blue marks the nucleus under consideration and the path it will take. Black is ink already committed.</figcaption>
+                    <div class="flags" aria-hidden="true">
+                        <svg width="22" height="28" viewBox="0 0 22 28"><path d="M4 26V2M4 4h14l-3 5 3 5H4" fill="#c23a32" stroke="#1c1712" stroke-width="1"/></svg>
+                        <svg width="22" height="28" viewBox="0 0 22 28"><path d="M4 26V2M4 4h14l-3 5 3 5H4" fill="#c23a32" stroke="#1c1712" stroke-width="1"/></svg>
+                        <svg width="22" height="28" viewBox="0 0 22 28"><path d="M4 26V2M4 4h14l-3 5 3 5H4" fill="#c23a32" stroke="#1c1712" stroke-width="1"/></svg>
+                    </div>
+                </figure>
+            </section>
+
+            <section class="move" id="move">
+                <h2>One nucleus. One true path.</h2>
+                <p class="intro">Nothing in a move is left to chance. You read the blue line, then you decide whether that vein belongs in the rock.</p>
+                <ol class="timeline">
+                    <li>
+                        <b>01 · Preview</b>
+                        <h3>Tap the nucleus</h3>
+                        <p>A faint blue path draws the exact route that vein will take. Study it against the chambers still open. The ink has not moved yet.</p>
+                    </li>
+                    <li>
+                        <b>02 · Activate</b>
+                        <h3>Set the ink</h3>
+                        <p>Confirm, and the dashed blue becomes solid black. That growth is now part of the slab. Later nuclei have to live with it.</p>
+                    </li>
+                    <li>
+                        <b>03 · Order</b>
+                        <h3>Change the rock</h3>
+                        <p>Some veins stop short. Some nuclei absorb others. A chamber can be sealed off for good if the obvious path goes first. A slab can look finished and already be lost.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="route" id="route">
+                <h2>Twenty sites, three regions.</h2>
+                <p class="intro">The survey is hand-built: slabs with two nuclei, then slabs with as many as nine. New ideas arrive slowly, then share the same rock.</p>
+                <div class="regions">
+                    <div class="spine" aria-hidden="true">
+                        <span>Granite Ridge</span>
+                        <span>Basalt Flats</span>
+                        <span>Slate Quarry</span>
+                    </div>
+                    <ol class="region-list">
+                        <li>
+                            <h3>Granite Ridge</h3>
+                            <p>One of the three regions on the listing. Sites here are part of the same twenty-slab survey, drawn in the same black ink on cream paper.</p>
+                        </li>
+                        <li>
+                            <h3>Basalt Flats</h3>
+                            <p>The second region named beside Granite Ridge. Nuclei still preview in blue before any vein is allowed to set.</p>
+                        </li>
+                        <li>
+                            <h3>Slate Quarry</h3>
+                            <p>The third region named on the store page. It uses the same rules: preview in blue, confirm in black, and three flags for the lives on that site.</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="rock" id="rock">
+                <h2>Flags, par, and a quiet page.</h2>
+                <p class="intro">The screen is black linework on cream survey paper. Ink blue is the only color in the puzzle itself. Results land as rubber stamps. Pause opens like a field notebook: resume, restart the site, or open the survey map.</p>
+                <div class="split">
+                    <ul class="notes">
+                        <li>
+                            <b>Par</b>
+                            <div>
+                                <h3>Fewest activations</h3>
+                                <p>Every level has a survey rating. Three marks mean a perfect network grown with the fewest activations. The slab shows a par beside the activation count so you can see that standard while you work.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Ideas</b>
+                            <div>
+                                <h3>What later slabs add</h3>
+                                <p>Decoys, truncated veins, absorption, traps, and protected chambers. They are introduced one at a time, then stacked.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <b>Record</b>
+                            <div>
+                                <h3>What the survey keeps</h3>
+                                <p>Lifetime figures cover veins grown, perfect networks, and levels cleared. The puzzle does not offer hints.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <aside class="lives">
+                        <span class="seal">Three flags</span>
+                        <h3>A breach resets the slab</h3>
+                        <p>Each level starts with three lives, drawn as flags. If a vein reaches a protected chamber, or the slab can no longer be solved, you lose a life and the site returns to a clean sheet.</p>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="plate" id="listing">
+                <h2>Printed on the listing.</h2>
+                <p class="intro">GrowMineralVein on the App Store is a free English puzzle, designed for iPad, rated 4+, and marked as containing advertising.</p>
+                <div class="facts">
+                    <div>
+                        <h3>How a session feels</h3>
+                        <p>There is no account in the store description. You open a site, preview a nucleus, and live with the ink.</p>
+                        <ul>
+                            <li><strong>No luck in the preview.</strong> The blue path is the vein you will get if you activate that nucleus.</li>
+                            <li><strong>Order is the difficulty.</strong> An early vein can close a chamber that a later nucleus needed.</li>
+                            <li><strong>Free, with ads.</strong> The age block says the app contains advertising. The privacy record restates the data label.</li>
+                        </ul>
+                    </div>
+                    <dl class="legend">
+                        <dt>Category</dt>
+                        <dd>Puzzle</dd>
+                        <dt>Price</dt>
+                        <dd>Free</dd>
+                        <dt>Size</dt>
+                        <dd>77.1 MB</dd>
+                        <dt>Language</dt>
+                        <dd>English</dd>
+                        <dt>Age</dt>
+                        <dd>4+</dd>
+                        <dt>System</dt>
+                        <dd>iOS 15 or later</dd>
+                        <dt>iPad</dt>
+                        <dd>Designed for iPad</dd>
+                        <dt>Mac</dt>
+                        <dd>Apple silicon, not verified for macOS</dd>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="signoff">
+                <p>Questions about Grow Mineral Vein, including privacy, go through the support options on its App Store listing.</p>
+                <a class="btn btn-ink" href="https://apps.apple.com/us/app/growmineralvein/id6821907593?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 Grow Mineral Vein. A survey puzzle for iPhone and iPad.</p>
+            <p><a href="privacy.html">Privacy</a> · <a href="https://apps.apple.com/us/app/growmineralvein/id6821907593?uo=4" target="_blank" rel="noopener noreferrer">App Store</a></p>
+        </footer>
+    </div>
+</body>
+</html>

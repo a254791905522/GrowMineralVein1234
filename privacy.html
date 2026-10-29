@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3e6cf">
+    <title>Privacy Record — Grow Mineral Vein</title>
+    <meta name="description" content="Privacy record for Grow Mineral Vein. The App Store label lists Usage Data used to track you, and Usage Data plus Advertising Data linked to you for third-party advertising.">
+    <style>
+        :root {
+            --paper: #f3e6cf;
+            --paper-2: #efe0c4;
+            --card: #f7efe0;
+            --ink: #1c1712;
+            --ink-soft: #5c5146;
+            --rule: #c9b48e;
+            --blue: #1a4e86;
+            --flag: #c23a32;
+            --stamp: #8e2e2a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+            color: var(--ink);
+            background: var(--paper);
+            min-height: 100vh;
+            background-image:
+                linear-gradient(90deg, rgba(194, 58, 50, 0.16) 0 14px, transparent 14px),
+                radial-gradient(ellipse 60% 36% at 0% 0%, rgba(255, 252, 245, 0.75), transparent 50%),
+                repeating-linear-gradient(0deg, transparent 0 31px, rgba(140, 112, 70, 0.07) 32px);
+        }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        .folio {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 28px 22px 76px;
+        }
+
+        .record > *,
+        .spread > * { min-width: 0; }
+
+        .mast {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--ink);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .crest { width: 52px; height: 52px; flex: none; }
+
+        .brand strong {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 2px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+
+        .mast nav {
+            display: flex;
+            gap: 20px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .mast nav a { color: var(--ink-soft); text-decoration: none; }
+        .mast nav a:hover,
+        .mast nav a[aria-current="page"] { color: var(--blue); }
+
+        .record {
+            margin-top: 28px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 18px;
+            align-items: start;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .kicker {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: clamp(1.9rem, 4.6vw, 3.3rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            overflow-wrap: break-word;
+        }
+
+        .deck {
+            max-width: 40rem;
+            font-size: 1.08rem;
+            line-height: 1.6;
+            color: var(--ink-soft);
+        }
+
+        .seal {
+            border: 3px solid var(--stamp);
+            color: var(--stamp);
+            font-family: "Courier New", Courier, monospace;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 12px 10px;
+            transform: rotate(8deg);
+            line-height: 1.35;
+            font-size: 0.78rem;
+        }
+
+        .seal b { display: block; font-size: 1rem; }
+
+        .ledger {
+            margin-top: 18px;
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            background: rgba(255, 252, 245, 0.45);
+        }
+
+        .ledger th, .ledger td {
+            text-align: left;
+            vertical-align: top;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--rule);
+            overflow-wrap: anywhere;
+        }
+
+        .ledger th {
+            width: 34%;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+
+        .ledger td { line-height: 1.5; }
+
+        .spread {
+            margin-top: 26px;
+            display: grid;
+            grid-template-columns: 190px 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .index {
+            position: sticky;
+            top: 16px;
+            display: grid;
+            gap: 2px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+        }
+
+        .index a {
+            color: var(--ink-soft);
+            text-decoration: none;
+            padding: 6px 0 6px 10px;
+            border-left: 1px solid var(--rule);
+        }
+
+        .index a:hover {
+            color: var(--blue);
+            border-left-color: var(--blue);
+        }
+
+        .entry {
+            padding: 8px 0 20px;
+            border-bottom: 1px dashed var(--rule);
+            margin-bottom: 8px;
+        }
+
+        .entry .mark {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--flag);
+        }
+
+        .entry h2 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            margin: 4px 0 10px;
+        }
+
+        .entry p, .entry li {
+            color: var(--ink-soft);
+            line-height: 1.65;
+            font-size: 1.05rem;
+        }
+
+        .entry p + p { margin-top: 10px; }
+        .entry ul { margin: 10px 0 0 1.15rem; }
+        .entry li + li { margin-top: 6px; }
+        .entry a { color: var(--blue); }
+
+        .callout {
+            margin-top: 12px;
+            padding: 12px 14px;
+            background: rgba(26, 78, 134, 0.08);
+            border-left: 3px solid var(--blue);
+            color: var(--ink);
+            line-height: 1.55;
+        }
+
+        .pair {
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .pair div {
+            background: var(--card);
+            border: 1px solid var(--rule);
+            padding: 12px;
+        }
+
+        .pair h3 {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 6px;
+        }
+
+        .pair p { color: var(--ink); font-size: 0.98rem; line-height: 1.45; }
+
+        .close {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .close p { max-width: 34rem; color: var(--ink-soft); line-height: 1.55; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 13px 16px;
+            background: var(--ink);
+            color: var(--paper);
+            white-space: nowrap;
+        }
+
+        .btn:hover { background: var(--blue); }
+
+        footer {
+            margin-top: 26px;
+            padding-top: 14px;
+            border-top: 1px solid var(--ink);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.72rem;
+            color: var(--ink-soft);
+        }
+
+        footer a { color: var(--blue); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 800px) {
+            .record, .spread, .pair { grid-template-columns: 1fr; }
+            .index { position: static; }
+            .mast { align-items: flex-start; flex-wrap: wrap; }
+            .mast nav { width: 100%; flex-wrap: wrap; }
+            .seal { transform: none; justify-self: start; }
+            .close .btn { width: 100%; }
+            .ledger th { width: 42%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="folio">
+        <header class="mast">
+            <a class="brand" href="index.html">
+                <svg class="crest" viewBox="0 0 52 52" aria-hidden="true">
+                    <rect x="1" y="1" width="50" height="50" rx="6" fill="#f7efe0" stroke="#1c1712" stroke-width="1.5"/>
+                    <path d="M12 16c2-6 10-8 16-4 8 4 14 2 16 8 2 8-4 14-8 18-6 6-16 10-22 4-6-6-6-16-2-26z" fill="#e7dcc4" stroke="#1c1712" stroke-width="1.4"/>
+                    <circle cx="20" cy="28" r="4.2" fill="none" stroke="#1c1712" stroke-width="1.4"/>
+                    <circle cx="20" cy="28" r="1.4" fill="#1c1712"/>
+                    <circle cx="34" cy="26" r="4.2" fill="#1a4e86"/>
+                    <circle cx="34" cy="26" r="1.5" fill="#f3e6cf"/>
+                </svg>
+                <span>
+                    <strong>Grow Mineral Vein</strong>
+                    <small>Survey puzzle</small>
+                </span>
+            </a>
+            <nav>
+                <a href="index.html">The survey</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+            </nav>
+        </header>
+
+        <main>
+            <header class="record">
+                <div>
+                    <p class="kicker">Field book · Data practices</p>
+                    <h1>Privacy record for the survey</h1>
+                    <p class="deck">
+                        These notes sit beside the App Store privacy label for Grow Mineral Vein, the free puzzle of nuclei, chambers, and ink. They use ordinary words for players and guardians. They are a product record, not a statute and not a lawyer’s opinion. If the label on the store moves first, follow the label and expect this page to be redrawn.
+                    </p>
+                </div>
+                <p class="seal">Filed<b>29 Oct 2026</b>Version 1.0</p>
+            </header>
+
+            <table class="ledger">
+                <tbody>
+                    <tr>
+                        <th>May be used to track you</th>
+                        <td>Usage Data, across apps and websites owned by other companies.</td>
+                    </tr>
+                    <tr>
+                        <th>Linked to an identity</th>
+                        <td>Usage Data and Advertising Data, for third-party advertising.</td>
+                    </tr>
+                    <tr>
+                        <th>Price and ads</th>
+                        <td>Free to download. The listing says the app contains advertising.</td>
+                    </tr>
+                    <tr>
+                        <th>Age</th>
+                        <td>4+. Apple notes that practices can differ with age and with the features a person uses.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="spread">
+                <nav class="index" aria-label="Record sections">
+                    <a href="#bounds">Bounds</a>
+                    <a href="#slab">On the slab</a>
+                    <a href="#label">The label</a>
+                    <a href="#sellers">Ad sellers</a>
+                    <a href="#pages">These pages</a>
+                    <a href="#apple">Apple’s side</a>
+                    <a href="#settings">Device choices</a>
+                    <a href="#young">Younger players</a>
+                    <a href="#rights">Requests</a>
+                    <a href="#redraw">A later filing</a>
+                </nav>
+
+                <div>
+                    <section class="entry" id="bounds">
+                        <p class="mark">Traverse A</p>
+                        <h2>What this record covers</h2>
+                        <p>
+                            It covers the Grow Mineral Vein app from the App Store, the English introduction next to this file, and this record. It does not describe another game, a personal homepage, or a mailing list.
+                        </p>
+                        <p>
+                            An Apple ID, a payment, Family Sharing, Screen Time, and a device backup stay with Apple. Those follow Apple’s terms and Apple’s privacy policy.
+                        </p>
+                    </section>
+
+                    <section class="entry" id="slab">
+                        <p class="mark">Traverse B</p>
+                        <h2>Ink that stays on the device</h2>
+                        <div class="pair">
+                            <div>
+                                <h3>Held for play</h3>
+                                <p>Site progress, activation counts, lives, and the lifetime totals named on the listing: veins grown, perfect networks, and levels cleared.</p>
+                            </div>
+                            <div>
+                                <h3>Named on the label</h3>
+                                <p>Usage Data and Advertising Data. The label does not file ordinary puzzle progress as one of its collected categories.</p>
+                            </div>
+                        </div>
+                        <p>
+                            A round is a slab. You preview a nucleus in blue, then confirm so the vein becomes black ink. Those figures exist so the survey can continue on that install. Deleting Grow Mineral Vein clears the app’s local storage. If an Apple backup is enabled, Apple may still include app data under the backup settings already chosen.
+                        </p>
+                        <p>
+                            The store description does not offer a publisher sign-in, a password, or a cloud copy of finished slabs.
+                        </p>
+                    </section>
+
+                    <section class="entry" id="label">
+                        <p class="mark">Traverse C</p>
+                        <h2>How the label sorts the data</h2>
+                        <p>
+                            Under data used to track you, the label names Usage Data. In Apple’s privacy labels, tracking means the data is linked with third-party data for advertising, or shared with a data broker. It can travel across apps and websites owned by other companies.
+                        </p>
+                        <p>
+                            Under data linked to you, the same label says the following may be collected and tied to an identity, for the purpose of third-party advertising:
+                        </p>
+                        <ul>
+                            <li>Usage Data — product interaction, in the grouping Apple uses for that heading.</li>
+                            <li>Advertising Data — ads served, or interactions with those ads, as Apple defines that category.</li>
+                        </ul>
+                        <p>
+                            “Linked” means the publisher indicated to Apple that the data can be connected to an identity, which can be an advertising identifier on the device. Advertising partners use those two categories to choose, deliver, cap, and measure ads. This record does not add precise location, contacts, health, photos, or payment details. The game has no profile page to edit.
+                        </p>
+                    </section>
+
+                    <section class="entry" id="sellers">
+                        <p class="mark">Traverse D</p>
+                        <h2>Advertising around a free survey</h2>
+                        <p>
+                            The download costs nothing, and the rating block says Grow Mineral Vein contains advertising. An ad is separate from the blue preview and from the ink you confirm.
+                        </p>
+                        <p>
+                            Companies authorized to sell that advertising are listed in <a href="app-ads.txt">app-ads.txt</a>, published with these pages. The file names sellers. It is not a log of each ad you might see, and the names change when those relationships change.
+                        </p>
+                        <p class="callout">
+                            The privacy label filed with Apple is the disclosure that governs. This page repeats it in survey language. When the two disagree, trust the label on the store.
+                        </p>
+                    </section>
+
+                    <section class="entry" id="pages">
+                        <p class="mark">Traverse E</p>
+                        <h2>Nothing to type on these pages</h2>
+                        <p>
+                            The introduction and this record have no comment box, no newsletter, and no checkout. The listing does not ask for an email address, phone number, legal name, contacts, camera, microphone, photo library, or precise location before a nucleus can be previewed.
+                        </p>
+                        <p>
+                            Installing from the App Store does not grant a permission the game never requests. If a later version shows a system prompt, that prompt names the access. Read it before you allow it.
+                        </p>
+                    </section>
+
+                    <section class="entry" id="apple">
+                        <p class="mark">Traverse F</p>
+                        <h2>Facts taken from the listing</h2>
+                        <p>
+                            The app is in English. It is filed as a puzzle, free, about 77.1 MB, rated 4+, and designed for iPad. It needs iOS 15.0 or later, and iPadOS 15.0 or later on iPad. iPod touch uses that same iOS requirement. Mac needs Apple silicon and macOS 12.0 or later, and that build is marked not verified for macOS. Apple Vision needs visionOS 1.0 or later.
+                        </p>
+                        <p>
+                            Download, update, and refund paths run through Apple. Information Apple already holds about an Apple ID is not copied into a separate publisher file just because the game is installed.
+                        </p>
+                    </section>
+
+                    <section class="entry" id="settings">
+                        <p class="mark">Traverse G</p>
+                        <h2>Choices that live in Settings</h2>
+                        <p>
+                            When iOS shows the App Tracking Transparency prompt, your answer decides whether the app may track you across other companies’ apps and websites. You can change it later in Settings, under Privacy &amp; Security, then Tracking. Other system controls for advertising personalization can further limit what an ad network is allowed to do on that device.
+                        </p>
+                        <p>
+                            Those controls belong to Apple. They do not remove ads from a game whose listing says it contains advertising. They change the tracking and personalization the system still permits.
+                        </p>
+                    </section>
+
+                    <section class="entry" id="young">
+                        <p class="mark">Traverse H</p>
+                        <h2>Players at the 4+ rating</h2>
+                        <p>
+                            A parent or guardian decides whether the app is installed. Ask to Buy, Screen Time, and Family Sharing can hold that download or let it through.
+                        </p>
+                        <p>
+                            The listing still discloses advertising, Usage Data that may be used to track, and Usage Data plus Advertising Data linked for third-party advertising. Apple says privacy practices may vary, including with age. This record does not describe a separate child account inside the survey. If you believe a child sent personal information to the publisher outside ordinary play, use support on the App Store listing and include only what is needed to find the request.
+                        </p>
+                    </section>
+
+                    <section class="entry" id="rights">
+                        <p class="mark">Traverse I</p>
+                        <h2>Copies, deletion, and where data sits</h2>
+                        <p>
+                            Depending on where you live, you may have a right to access, correct, delete, or receive a copy of personal information, or to object to or limit certain advertising uses, including a sale or share for cross-context advertising. Send that request through the support options on the Grow Mineral Vein App Store page. Name the game, say the message is about privacy, and leave out anything the request does not need.
+                        </p>
+                        <p>
+                            Some advertising records are held by the companies that serve the ads, not in a file the publisher can empty by itself. The tracking control above is the practical switch for cross-app tracking permission. These pages publish no personal email address and no street address.
+                        </p>
+                        <p>
+                            Usage Data and Advertising Data are kept for the advertising purposes on the label, for measurement, and for legal duties that apply to the publisher or to an advertising partner. On-device progress remains until the app is removed or its storage is cleared, apart from Apple backups you control.
+                        </p>
+                        <p>
+                            Advertising partners may process data in a country other than yours. Where a transfer rule requires a safeguard, that safeguard is the one the partner and the platform already use for delivering ads. This record does not name a private office abroad.
+                        </p>
+                    </section>
+
+                    <section class="entry" id="redraw">
+                        <p class="mark">Traverse J</p>
+                        <h2>When the notes are redrawn</h2>
+                        <p>
+                            The stamp at the top is the date of this wording, written for the 1.0 listing. If a later build collects a new category, or changes whether data is used to track, the App Store privacy label should move with that build. This page will be rewritten so the two match.
+                        </p>
+                        <p>
+                            Playing after a replacement record is posted means the new text was available here and, when Apple shows the link, on the privacy policy entry of the store listing.
+                        </p>
+                    </section>
+
+                    <div class="close">
+                        <p>The live listing, the privacy label, and product support for Grow Mineral Vein are on the App Store page.</p>
+                        <a class="btn" href="https://apps.apple.com/us/app/growmineralvein/id6821907593?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2026 Grow Mineral Vein. Privacy record for the survey puzzle.</p>
+            <p><a href="index.html">The survey</a> · <a href="https://apps.apple.com/us/app/growmineralvein/id6821907593?uo=4" target="_blank" rel="noopener noreferrer">App Store</a></p>
+        </footer>
+    </div>
+</body>
+</html>
